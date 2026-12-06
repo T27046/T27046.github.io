@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>赞赏作者 · 拉希连点器</title>
+  <meta name="description" content="如果拉希连点器对你有帮助，欢迎赞赏作者，支持后续持续更新。">
+  <link rel="icon" type="image/x-icon" href="../0.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="../0.ico">
+  <style>
+    :root {
+      --bg: #FAFFE6;
+      --surface: rgba(255, 255, 255, 0.6);
+      --surface-strong: rgba(255, 255, 255, 0.85);
+      --ink: #0F2A47;
+      --ink2: #2F4A6B;
+      --muted: #6E7A45;
+      --rule: rgba(15, 42, 71, 0.08);
+      --accent: #E5FF00;
+      --accent-strong: #7A9E00;
+      --accent-ink: #0F2A47;
+      --accent-soft: rgba(229, 255, 0, 0.18);
+      --accent-glow: rgba(229, 255, 0, 0.45);
+      --shadow: 0 4px 24px rgba(229, 255, 0, 0.25);
+      --radius: 16px;
+      --font: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .ambient::before, .ambient::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+    }
+    .ambient::before {
+      width: 560px; height: 560px;
+      background: rgba(229, 255, 0, 0.45);
+      top: -180px; left: -160px;
+    }
+    .ambient::after {
+      width: 480px; height: 480px;
+      background: rgba(210, 255, 80, 0.45);
+      bottom: -160px; right: -140px;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.25rem;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .eyebrow {
+      color: var(--accent-strong);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+    .lead {
+      color: var(--ink2);
+      font-size: 0.98rem;
+      margin-bottom: 1.75rem;
+    }
+    .qr {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      background: #fff;
+    }
+    .tip {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.6rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .foot {
+      margin-top: 1.75rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .foot a { color: var(--accent-strong); text-decoration: none; }
+    .foot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="wrap">
+    <div class="card">
+      <div class="eyebrow">SUPPORT</div>
+      <h1>赞赏作者</h1>
+      <p class="lead">如果拉希连点器对你有帮助，欢迎扫码赞赏，支持后续持续更新。</p>
+      <img class="qr" src="zsm.jpg" alt="赞赏码">
+      <p class="tip">使用 <strong style="color:#01C260;">微信</strong> 扫一扫上方二维码即可完成赞赏</p>
+      <p class="tip">成功打赏后，您将出现在下个版本的 9o0d 鼠标连点器 致谢名单中</p>
+      <a class="btn btn-primary" href="../index.html">返回主页</a>
+      <div class="foot">感谢每一份支持 · 拉希连点器</div>
+    </div>
+  </div>
+</body>
+</html>
